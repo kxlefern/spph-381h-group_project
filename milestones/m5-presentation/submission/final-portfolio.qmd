@@ -219,30 +219,33 @@ ggplot(
     and Ontario in 2024",
     x = "Food security status",
     y = "Estimated people",
-    caption = paste(
-      "Estimated people by food security status by BC, QC, ON, 2024.",
-      
+    caption = paste0(
+      "Estimated people by food security status in BC, QC, and ON, 2024.\n",
       "Descriptive counts; vertical scale begins at zero."
     )
   ) +
   theme_minimal() +
-  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+  theme(
+    axis.text.x = element_text(angle = 35, hjust = 1),
+    plot.caption = element_text(hjust = 0, size = 9, margin = margin(t = 8)),
+    plot.margin = margin(t = 10, r = 10, b = 18, l = 10)
+  )
 ```
 
 
-# Draft interpretation
+# Plain language takeaway
 
 The overall distribution by food security status is broadly consistent across British Columbia, Quebec, and Ontario. Food-secure people make up the largest estimated group in each province, followed by the moderate, marginal, and severe food-insecure categories. The absolute estimated counts differ across provinces, but these differences mainly reflect differences in population size and do not establish that one province has a higher or lower prevalence. The figure is useful for comparing 2024 cohort estimates, but it does not identify a cause or show a population trend. This interpretation is unweight, descriptive, and modest. 
 
-# Limitations
+# Limitations and stewardship
 
 - The estimates are descriptive and do not report province-level population prevalence or apply survey weights.
 - Missing or excluded records may affect the estimated values.
 - Cross-sectional differences across provinces do not establish causality or show a population trend over time.
 
-# Draft next step
+# Reproducibility and AI audit
 
-For a real decision, the next analysis would use the appropriate survey design and examine whether missingness changes the comparison. That extension is not part of this course project.
+# Conclusion
 
 # References
 
