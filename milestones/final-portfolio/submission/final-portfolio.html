@@ -2257,7 +2257,7 @@ vertical-align: -.125em;
 </section>
 <section id="data-source" class="level1">
 <h1>Data source</h1>
-<p>We used the prepared Open Government Portal Canada “Food insecurity by selected demographic characteristics” series derived from Open Government Portal Canada public-use survey data <span class="citation" data-cites="open-portal">(<a href="#ref-open-portal" role="doc-biblioref">Open Government Portal Canada 2026</a>)</span> and restricted the data to British Columbia, Quebec, and Ontario for 2024.</p>
+<p>We used the prepared “Food insecurity by selected demographic characteristics” dataset derived from Open Government Portal Canada open data <span class="citation" data-cites="open-portal">(<a href="#ref-open-portal" role="doc-biblioref">Open Government Portal Canada 2026</a>)</span>. We restricted the data to British Columbia, Quebec, and Ontario for 2024.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -2795,17 +2795,21 @@ vertical-align: -.125em;
 <section id="limitations-and-stewardship" class="level1">
 <h1>Limitations and stewardship</h1>
 <ul>
-<li>The estimates are descriptive and do not report province-level population prevalence or apply survey weights.</li>
-<li>Missing or excluded records may affect the estimated values.</li>
-<li>Cross-sectional differences across provinces do not establish causality or show a population trend over time.</li>
+<li>This analysis includes unweighted counts cannot represent province-level prevalence.</li>
+<li>These findings are limited to 2024 and BC, Quebec, and Ontario.</li>
+<li>The results are descriptive, not causal or evidence of trends over time.</li>
+<li>Absolute differences may reflect population size rather than relative risk.</li>
+<li>Missing or excluded records may affect estimates.</li>
+<li>Report limitations clearly, use non-stigmatizing language, and avoid unsupported policy claims.</li>
 </ul>
 </section>
 <section id="reproducibility-and-ai-audit" class="level1">
 <h1>Reproducibility and AI audit</h1>
+<p>This report can be reproduced by rendering the Quarto file from the repository root with <code>quarto render milestones/final-portfolio/submission/final-portfolio.qmd</code>. The AI-use audit is documented in <code>milestones/final-portfolio/submission/ai-use-note.md</code>. For accuracy and reproducibility, the group checked cohort and complete-case counts, displayed statistics, figure values against the source data, and citations after the final render.</p>
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>Insert conclusion here.</p>
+<p>This project supports a modest, descriptive comparison of household food insecurity across BC, Quebec, and Ontario in 2024 while clearly identifying its limitations. A survey-weighted analysis would be needed before using these patterns to guide public-health decisions.</p>
 
 </section>
 

@@ -1,3 +1,9 @@
+---
+title: "Food insecurity by selected demographic characteristics"
+format: html
+bibliography: references.bib
+---
+
 ## Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024
 AUTHOR
 
@@ -240,17 +246,17 @@ The overall distribution by food security status is broadly consistent across Br
 
 # Limitations and stewardship
 
-- The estimates are descriptive and do not report province-level population prevalence or apply survey weights.
-- Missing or excluded records may affect the estimated values.
-- Cross-sectional differences across provinces do not establish causality or show a population trend over time.
+- This analysis includes unweighted counts cannot represent province-level prevalence.
+- These findings are limited to 2024 and BC, Quebec, and Ontario.
+- The results are descriptive, not causal or evidence of trends over time.
+- Absolute differences may reflect population size rather than relative risk.
+- Missing or excluded records may affect estimates.
+- Report limitations clearly, use non-stigmatizing language, and avoid unsupported policy claims.
 
 # Reproducibility and AI audit
 
-# Conclusion
-Insert conclusion here.
+This report can be reproduced by rendering the Quarto file from the repository root with `quarto render milestones/final-portfolio/submission/final-portfolio.qmd`. The AI-use audit is documented in `milestones/final-portfolio/submission/ai-use-note.md`. For accuracy and reproducibility, the group checked cohort and complete-case counts, displayed statistics, figure values against the source data, and citations after the final render.
 
----
-title: "Food insecurity by selected demographic characteristics"
-format: html
-bibliography: references.bib
----
+# Conclusion
+
+This project supports a modest, descriptive comparison of household food insecurity across BC, Quebec, and Ontario in 2024 while clearly identifying its limitations. A survey-weighted analysis would be needed before using these patterns to guide public-health decisions.
