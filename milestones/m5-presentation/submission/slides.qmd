@@ -5,7 +5,7 @@ format:
   revealjs:
     slide-number: true
     embed-resources: true
-bibliography: milestones/final-portfolio/submission/references.bib
+bibliography: references.bib
 ---
 
 ## Title, team, audience, and KT purpose
