@@ -1,0 +1,31 @@
+---
+title: "Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024"
+author: "GROUPONE Lab"
+format:
+  revealjs:
+    slide-number: true
+    embed-resources: true
+bibliography: milestones/final-portfolio/submission/references.bib
+---
+
+## Title, team, audience, and KT purpose
+
+**Title:** Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024.
+
+**team:** GROUPONE Lab.
+
+**audience:** federal public health staff examining trends in household food insecurity in British Columbia, Quebec, and Ontario in 2024..
+
+**KT purpose:** 
+
+## Question and why it matters
+
+
+## Data source, analytic sample, and stewardship note
+
+## Main figure or table
+
+## Interpretation and limitation
+
+## Practical implication or next step
+
