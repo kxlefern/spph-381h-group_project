@@ -9,7 +9,8 @@ This draft is for federal public health staff examining trends in household food
 
 # Data source
 
-We used the prepared Statistics Canada "Food insecurity by selected demographic characteristics" CSV and restricted the data to British Columbia, Quebec, and Ontario for 2024. 
+We used the prepared "Food insecurity by selected demographic characteristics" dataset derived from Open Government Portal Canada open data [@open-portal]. We restricted the data to British Columbia, Quebec, and Ontario for 2024. 
+
 
 ```{r}
 library(tidyverse)
@@ -246,7 +247,10 @@ The overall distribution by food security status is broadly consistent across Br
 # Reproducibility and AI audit
 
 # Conclusion
+Insert conclusion here.
 
-# References
-
-Government of Canada. 2026. "Food insecurity by selected demographic characteristics - Dataset." [https://open.canada.ca/data/en/dataset/9bcb8daa-a528-47d1-a54e-b2b16d78119f/resource/530cbc11-8415-4a7c-a49f-914ebc62a18e]
+---
+title: "Food insecurity by selected demographic characteristics"
+format: html
+bibliography: references.bib
+---
