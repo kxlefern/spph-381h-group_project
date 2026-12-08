@@ -1,5 +1,5 @@
 ---
-title: "Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024"
+title: "Household Food Security Across British Columbia, Quebec, and Ontario in 2024"
 author: "GROUPONE Lab"
 format:
   revealjs:
