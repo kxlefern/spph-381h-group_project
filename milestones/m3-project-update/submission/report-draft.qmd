@@ -6,7 +6,7 @@ This draft is for federal public health staff examining trends in household food
 
 # Data and methods
 
-We used the prepared Statistics Canada "Food insecurity by selected demographic characteristics" CSV and restricted the data to British Columbia, Quebec, and Ontario for 2024. We reported missingness for the key variables before filtering the cohorts to GEO (geographic information), demographic characteristics, household food security status, REF_DATE (year), and VALUE (number of people). The grouped summary reports estimated number of persons by household food security status for each province; the figure compares these estimates side by side. These results describe the prepared household food security records and cannot support causal claims.
+We used the Statistics Canada "Food insecurity by selected demographic characteristics" CSV and restricted the data to British Columbia, Quebec, and Ontario for 2024. We reported missingness for the key variables before filtering the cohorts to GEO (geographic information), demographic characteristics, household food security status, REF_DATE (year), and VALUE (number of people). The grouped summary reports estimated number of persons by household food security status for each province; the figure compares these estimates side by side. These results describe the prepared household food security records and cannot support causal claims.
 
 ```{r}
 library(tidyverse)

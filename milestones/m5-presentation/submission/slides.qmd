@@ -70,11 +70,11 @@ percentage_data <- slide_data |>
 
 ## Title, team, audience, and KT purpose
 
-**Title:** Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024.
+**Title:** Household Food Security Across British Columbia, Quebec, and Ontario in 2024.
 
 **team:** GROUPONE Lab
 
-**audience:** Federal public health staff examining trends in household food security in British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024.
+**audience:** Federal public health staff examining differences in household food security across British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024.
 
 **KT purpose:** 
 
@@ -84,8 +84,14 @@ percentage_data <- slide_data |>
 
 **Why it matters:** Comparing published percentages and counts can help public-health teams understand provincial patterns and identify where further investigation may be useful; raw counts alone should not be mistaken for differences in prevalence or risk, but can inform the scale and cost of a public health intervention.
 
-## Data source, analytic sample, and stewardship note
+## Data, sample, and stewardship
 
+* Statistics Canada Table 13-10-0835-01 (food insecurity by demographic characteristics) as CSV
+* 52,752 published estimates in the full table
+* 1,440 estimates for BC, Ontario, and Quebec in 2024; 204 suppressed by Statistics Canada (too unreliable) were removed
+* Final restriction to 24 "All persons" estimates
+    * 3 provinces × 4 food security categories, as numbers and percentages
+* Weighted, published aggregate estimates; no individual-level data shared with AI
 
 ## Figure 1. Counts across BC, QC, and ON in 2024
 ```{r}
