@@ -7,11 +7,11 @@ bibliography: references.bib
 ## Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024
 AUTHOR
 
-Group 1
+GROUPONE Lab
 
 # Audience and question
 
-This draft is for federal public health staff examining trends in household food insecurity in British Columbia, Quebec, and Ontario in 2024. It asks how household food insecurity status vary across British Columbia, Quebec, and Ontario in 2024. 
+This draft is for federal public health staff examining trends in household food insecurity in British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024. It asks how household food insecurity status vary across British Columbia, Quebec, and Ontario in 2024. 
 
 # Data source
 
@@ -37,108 +37,62 @@ BC_cohort <- foodinsecurity |>
     GEO == 'British Columbia',
     as.integer(REF_DATE) == 2024
   )
-  
 
-BCcohort_counts <- tibble(
-  step = c("Prepared file", "After British Columbia restriction"),
-  n = c(nrow(foodinsecurity), nrow(BC_cohort))
-)
-
-kable(BCcohort_counts, caption = "British Columbia (BC) cohort definition.")
-```
-
-```{r}
 QC_cohort <- foodinsecurity |>
   filter(
     GEO == 'Quebec',
     as.integer(REF_DATE) == 2024
   )
 
-QCcohort_counts <- tibble(
-  step = c("Prepared file", "After Quebec restriction"),
-  n = c(nrow(foodinsecurity), nrow(QC_cohort))
-)
-
-kable(QCcohort_counts, caption = "Quebec (QC) cohort definition.")
-```
-
-```{r}
 ON_cohort <- foodinsecurity |>
   filter(
     GEO == 'Ontario',
     as.integer(REF_DATE) == 2024
   )
 
-ONcohort_counts <- tibble(
-  step = c("Prepared file", "After Ontario restriction"),
-  n = c(nrow(foodinsecurity), nrow(ON_cohort))
+cohort_counts <- tibble(
+  Province = c("British Columbia (BC)", "Quebec (QC)", "Ontario (ON)"),
+  `Prepared file records` = nrow(foodinsecurity),
+  `Records after province and 2024 restrictions` = c(
+    nrow(BC_cohort),
+    nrow(QC_cohort),
+    nrow(ON_cohort)
+  )
 )
 
-kable(ONcohort_counts, caption = "Ontario (ON) cohort definition.")
+kable(cohort_counts, caption = "Cohort restriction counts for BC, QC, and ON in 2024.")
 ```
 
 # Missingness
 ```{r}
 key_vars <- c("GEO", "Demographic characteristics", "Household food security status", "REF_DATE", "VALUE")
 
-BCmissingness <- tibble(variable = key_vars) |>
-  mutate(
-    missing_n = vapply(
-      BC_cohort[key_vars],
-      function(x) sum(is.na(x)),
-      numeric(1)
-    ),
-    missing_percent = round(100 * missing_n / nrow(BC_cohort), 1)
-  )
+missingness_for_cohort <- function(cohort, province) {
+  tibble(variable = key_vars) |>
+    mutate(
+      Province = province,
+      missing_n = vapply(
+        cohort[key_vars],
+        function(x) sum(is.na(x)),
+        numeric(1)
+      ),
+      missing_percent = round(100 * missing_n / nrow(cohort), 1)
+    ) |>
+    relocate(Province)
+}
+
+missingness <- bind_rows(
+  missingness_for_cohort(BC_cohort, "BC"),
+  missingness_for_cohort(QC_cohort, "QC"),
+  missingness_for_cohort(ON_cohort, "ON")
+)
 
 write_csv(
-  BCmissingness,
+  missingness,
   "milestones/m2-preliminary-analysis/submission/missingness-summary.csv"
 )
 
-kable(BCmissingness, caption = "Missingness for BC data.")
-```
-
-```{r}
-key_vars <- c("GEO", "Demographic characteristics", "Household food security status", "REF_DATE", "VALUE")
-
-QCmissingness <- tibble(variable = key_vars) |>
-  mutate(
-    missing_n = vapply(
-      QC_cohort[key_vars],
-      function(x) sum(is.na(x)),
-      numeric(1)
-    ),
-    missing_percent = round(100 * missing_n / nrow(QC_cohort), 1)
-  )
-
-write_csv(
-  QCmissingness,
-  "milestones/m2-preliminary-analysis/submission/missingness-summary.csv"
-)
-
-kable(QCmissingness, caption = "Missingness for QC data.")
-```
-
-```{r}
-key_vars <- c("GEO", "Demographic characteristics", "Household food security status", "REF_DATE", "VALUE")
-
-ONmissingness <- tibble(variable = key_vars) |>
-  mutate(
-    missing_n = vapply(
-      ON_cohort[key_vars],
-      function(x) sum(is.na(x)),
-      numeric(1)
-    ),
-    missing_percent = round(100 * missing_n / nrow(ON_cohort), 1)
-  )
-
-write_csv(
-  ONmissingness,
-  "milestones/m2-preliminary-analysis/submission/missingness-summary.csv"
-)
-
-kable(ONmissingness, caption = "Missingness for ON data.")
+kable(missingness, caption = "Missingness by variable and province.")
 ```
 
 
@@ -176,6 +130,7 @@ table1 <- all_cohorts |>
 knitr::kable(table1, format.args = list(big.mark = ","), caption = "Table 1-style unweighted summary by household food security status.")
 ```
 
+## Figure 1 visualizes estimates across household food security categories in BC, QC, and ON in 2024.
 ```{r}
 plot_data <- table1 |>
   mutate(
@@ -227,7 +182,7 @@ ggplot(
     x = "Food security status",
     y = "Estimated people",
     caption = paste0(
-      "Estimated people by food security status in BC, QC, and ON, 2024.\n",
+      "Figure 1. Estimated people by food security status in BC, QC, and ON, 2024.\n",
       "Descriptive counts; vertical scale begins at zero."
     )
   ) +
@@ -239,10 +194,80 @@ ggplot(
   )
 ```
 
+## Figure 2 compares Statistics Canada's published food-security percentages by province in 2024.
+
+```{r}
+percentage_data <- all_cohorts |>
+  filter(
+    `Demographic characteristics` == "All persons",
+    `Household food security status` %in% c(
+      "Food secure",
+      "Food insecure, marginal",
+      "Food insecure, moderate",
+      "Food insecure, severe"
+    ),
+    Statistics == "Percentage of persons",
+    as.integer(REF_DATE) == latest_year
+  ) |>
+  transmute(
+    Province = factor(GEO, levels = c("British Columbia", "Quebec", "Ontario")),
+    `Food security status` = factor(
+      `Household food security status`,
+      levels = c(
+        "Food secure",
+        "Food insecure, marginal",
+        "Food insecure, moderate",
+        "Food insecure, severe"
+      )
+    ),
+    `Published percentage` = VALUE
+  )
+
+ggplot(
+  percentage_data,
+  aes(
+    x = `Food security status`,
+    y = `Published percentage`,
+    fill = Province,
+    group = Province
+  )
+) +
+  geom_col(position = position_dodge(width = 0.9)) +
+  geom_text(
+    aes(label = scales::percent(`Published percentage` / 100, accuracy = 0.1)),
+    position = position_dodge(width = 0.9),
+    vjust = -0.3,
+    size = 3
+  ) +
+  scale_fill_brewer(palette = "Set2", name = "Province") +
+  scale_y_continuous(
+    labels = scales::label_percent(scale = 1),
+    breaks = seq(0, 100, 20),
+    limits = c(0, 100),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  labs(
+    title = "Published food security percentages by province, 2024",
+    x = "Food security status",
+    y = "Percentage of persons",
+    caption = "Figure 2. Published percentages for all persons; estimates are descriptive, not causal."
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 35, hjust = 1),
+    plot.caption = element_text(hjust = 0, size = 9, margin = margin(t = 8))
+  )
+```
+
+Published marginal food insecurity was 5.7% in BC, 5.9% in Quebec, and 5.2% in Ontario; moderate food insecurity was 11.6%, 8.0%, and 13.1%, respectively; and severe food insecurity was 5.8%, 4.1%, and 7.1%, respectively. These descriptive differences do not establish statistical significance or explain causes.
+
 
 # Plain language takeaway
 
-The overall distribution by food security status is broadly consistent across British Columbia, Quebec, and Ontario. Food-secure people make up the largest estimated group in each province, followed by the moderate, marginal, and severe food-insecure categories. The absolute estimated counts differ across provinces, but these differences mainly reflect differences in population size and do not establish that one province has a higher or lower prevalence. The figure is useful for comparing 2024 cohort estimates, but it does not identify a cause or show a population trend. This interpretation is unweight, descriptive, and modest. 
+The overall distribution by food security status is broadly consistent across British Columbia, Quebec, and Ontario. Looking at Figure 1, we see that food-secure people make up the largest estimated group in each province, followed by the moderate, marginal, and severe food-insecure categories. The absolute estimated counts differ across provinces, but these differences mainly reflect differences in population size and do not establish that one province has a higher or lower prevalence. The figure is useful for comparing 2024 cohort estimates, but it does not identify a cause or show a population trend. This interpretation is unweighted, descriptive, and modest. 
+
+For a public-health briefing, comparing the published food-insecurity percentages (like in Figure 2) is a meaningful first step in comparing respective statuses across the three provinces. A useful next step would be to do so alongside their uncertainty and review the survey design and missing data before drawing any conclusions.
+
 
 # Limitations and stewardship
 
