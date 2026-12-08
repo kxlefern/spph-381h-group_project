@@ -11,7 +11,7 @@ GROUPONE Lab
 
 # Audience and question
 
-This draft is for federal public health staff examining trends in household food insecurity in British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024. It asks how household food insecurity status vary across British Columbia, Quebec, and Ontario in 2024. 
+This draft is for federal public health staff examining trends in household food security in British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024. It asks how household food security status vary across British Columbia, Quebec, and Ontario in 2024. 
 
 # Data source
 
