@@ -1,6 +1,16 @@
-variable,missing_n,missing_percent
-GEO,0,0
-Demographic characteristics,0,0
-Household food security status,0,0
-REF_DATE,0,0
-VALUE,36,7.5
+Province,variable,missing_n,missing_percent
+BC,GEO,0,0
+BC,Demographic characteristics,0,0
+BC,Household food security status,0,0
+BC,REF_DATE,0,0
+BC,VALUE,73,15.2
+QC,GEO,0,0
+QC,Demographic characteristics,0,0
+QC,Household food security status,0,0
+QC,REF_DATE,0,0
+QC,VALUE,95,19.8
+ON,GEO,0,0
+ON,Demographic characteristics,0,0
+ON,Household food security status,0,0
+ON,REF_DATE,0,0
+ON,VALUE,36,7.5
