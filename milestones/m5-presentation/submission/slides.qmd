@@ -8,24 +8,163 @@ format:
 bibliography: references.bib
 ---
 
+```{r}
+#| include: false
+library(tidyverse)
+
+slide_data <- read_csv("data/13100835.csv", show_col_types = FALSE) |>
+  filter(
+    GEO %in% c("British Columbia", "Quebec", "Ontario"),
+    as.integer(REF_DATE) == 2024,
+    `Demographic characteristics` == "All persons"
+  )
+
+count_data <- slide_data |>
+  filter(
+    Statistics == "Number of persons",
+    `Household food security status` %in% c(
+      "Food secure",
+      "Food insecure, marginal",
+      "Food insecure, moderate",
+      "Food insecure, severe"
+    )
+  ) |>
+  transmute(
+    Province = factor(GEO, levels = c("British Columbia", "Quebec", "Ontario")),
+    Status = factor(
+      recode(
+        `Household food security status`,
+        "Food insecure, marginal" = "Marginal",
+        "Food insecure, moderate" = "Moderate",
+        "Food insecure, severe" = "Severe"
+      ),
+      levels = c("Food secure", "Marginal", "Moderate", "Severe")
+    ),
+    People = VALUE
+  )
+
+percentage_data <- slide_data |>
+  filter(
+    Statistics == "Percentage of persons",
+    `Household food security status` %in% c(
+      "Food secure",
+      "Food insecure, marginal",
+      "Food insecure, moderate",
+      "Food insecure, severe"
+    )
+  ) |>
+  transmute(
+    Province = factor(GEO, levels = c("British Columbia", "Quebec", "Ontario")),
+    Status = factor(
+      recode(
+        `Household food security status`,
+        "Food insecure, marginal" = "Marginal",
+        "Food insecure, moderate" = "Moderate",
+        "Food insecure, severe" = "Severe"
+      ),
+      levels = c("Food secure", "Marginal", "Moderate", "Severe")
+    ),
+    Percentage = VALUE
+  )
+```
+
 ## Title, team, audience, and KT purpose
 
 **Title:** Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024.
 
-**team:** GROUPONE Lab.
+**team:** GROUPONE Lab
 
-**audience:** federal public health staff examining trends in household food insecurity in British Columbia, Quebec, and Ontario in 2024..
+**audience:** Federal public health staff examining trends in household food security in British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024.
 
 **KT purpose:** 
 
 ## Question and why it matters
 
+**Question:** How does household food security status vary across British Columbia, Quebec, and Ontario in 2024?
+
+**Why it matters:** Comparing published percentages and counts can help public-health teams understand provincial patterns and identify where further investigation may be useful; raw counts alone should not be mistaken for differences in prevalence or risk, but can inform the scale and cost of a public health intervention.
 
 ## Data source, analytic sample, and stewardship note
 
-## Main figure or table
+
+## Figure 1. Counts across BC, QC, and ON in 2024
+```{r}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.8
+#| out-width: 100%
+ggplot(count_data, aes(x = Status, y = People, fill = Province, group = Province)) +
+  geom_col(position = position_dodge(width = 0.9)) +
+  geom_text(
+    aes(label = recode(Province, "British Columbia" = "BC", Quebec = "QC", Ontario = "ON")),
+    position = position_dodge(width = 0.9),
+    vjust = -0.3,
+    size = 2.5
+  ) +
+  scale_fill_brewer(palette = "Set2", name = "Province") +
+  scale_y_continuous(
+    labels = scales::label_comma(),
+    expand = expansion(mult = c(0, 0.12))
+  ) +
+  labs(
+    title = "Estimated people by food security status, 2024",
+    x = "Food security status",
+    y = "Estimated people",
+    caption = "Figure 1. Statistics Canada person estimates; counts are not prevalence."
+  ) +
+  theme_minimal(base_size = 9) +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1),
+    legend.position = "bottom",
+    legend.title = element_text(size = 8),
+    legend.text = element_text(size = 8),
+    plot.title = element_text(size = 11),
+    plot.caption = element_text(hjust = 0, size = 7)
+  )
+```
+
+## Figure 2. Food-security percentages across BC, QC, and ON in 2024
+```{r}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.8
+#| out-width: 100%
+ggplot(percentage_data, aes(x = Status, y = Percentage, fill = Province, group = Province)) +
+  geom_col(position = position_dodge(width = 0.9)) +
+  geom_text(
+    aes(label = scales::percent(Percentage / 100, accuracy = 0.1)),
+    position = position_dodge(width = 0.9),
+    vjust = -0.3,
+    size = 2.5
+  ) +
+  scale_fill_brewer(palette = "Set2", guide = "none") +
+  scale_y_continuous(
+    labels = scales::label_percent(scale = 1),
+    breaks = seq(0, 100, 20),
+    limits = c(0, 100),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  labs(
+    title = "Published percentages by food security status, 2024",
+    x = "Food security status",
+    y = "Percentage of persons",
+    caption = "Figure 2. Statistics Canada published percentages."
+  ) +
+  theme_minimal(base_size = 9) +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1),
+    plot.title = element_text(size = 11),
+    plot.caption = element_text(hjust = 0, size = 7)
+  )
+```
+
 
 ## Interpretation and limitation
+**Figure 1:** Food-secure estimates are the largest group in each province, and Ontario has the largest absolute counts. 
+**Limitation:** Counts reflect population size and are not prevalence comparisons; this 2024 snapshot cannot explain causes or trends.
+
+**Figure 2:** Published percentages show Ontario has the highest moderate (13.1%) and severe (7.1%) food insecurity, while Quebec has the highest marginal (5.9%) and food-secure (82.0%) shares. 
+**Limitation:** These are descriptive point estimates without uncertainty intervals, so differences do not establish statistical significance or causes.
 
 ## Practical implication or next step
 
