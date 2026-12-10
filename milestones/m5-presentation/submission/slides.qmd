@@ -136,7 +136,7 @@ ggplot(count_data, aes(x = Status, y = People, fill = Province, group = Province
   )
 ```
 
-**Figure 1:** Counts across BC, QC, and ON in 2024. Food-secure estimates are the largest group in each province, and Ontario has the largest absolute counts.
+<p style="font-size: 0.8em;"><strong>Figure 1:</strong> Counts across BC, QC, and ON in 2024. Food-secure estimates are the largest group in each province, and ON has the largest absolute counts.</p>
 
 ## Figure 2 + interpretation {.figure-slide-title}
 ```{r}
@@ -173,7 +173,7 @@ ggplot(percentage_data, aes(x = Status, y = Percentage, fill = Province, group =
   )
 ```
 
-**Figure 2:** Food-security percentages across BC, QC, and ON in 2024. Published percentages show Ontario has the highest moderate (13.1%) and severe (7.1%) food insecurity, while Quebec has the highest marginal (5.9%) and food-secure (82.0%) shares.
+<p style="font-size: 0.7em;"><strong>Figure 2:</strong> Food-security percentages across BC, QC, and ON in 2024. Published percentages show ON has the highest moderate (13.1%) and severe (7.1%) food insecurity, while QC has the highest marginal (5.9%) and food-secure (82.0%) shares.</p>
 
 ## Limitations
 **Figure 1 limitation:** Counts reflect population size and are not percentage comparisons; this 2024 snapshot cannot explain causes or trends.
