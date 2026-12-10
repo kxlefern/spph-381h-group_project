@@ -5,6 +5,13 @@ format:
   revealjs:
     slide-number: true
     embed-resources: true
+    include-in-header:
+      - text: |
+          <style>
+          .reveal section.figure-slide-title h2 {
+            font-size: 1.25em;
+          }
+          </style>
 bibliography: references.bib
 ---
 
@@ -84,7 +91,7 @@ percentage_data <- slide_data |>
 
 **Why it matters:** Comparing published percentages and counts can help public-health teams understand provincial patterns and identify where further investigation may be useful; raw counts alone should not be mistaken for differences in prevalence or risk, but can inform the scale and cost of a public health intervention.
 
-## Data, sample, and stewardship
+## Data, sample, and stewardship {.smaller}
 
 * Statistics Canada Table 13-10-0835-01 (food insecurity by demographic characteristics) as CSV
 * 52,752 published estimates in the full table
@@ -93,7 +100,7 @@ percentage_data <- slide_data |>
     * 3 provinces × 4 food security categories, as numbers and percentages
 * Weighted, published aggregate estimates; no individual-level data shared with AI
 
-## Figure 1. Counts across BC, QC, and ON in 2024
+## Figure 1 + interpretation {.figure-slide-title}
 ```{r}
 #| echo: false
 #| fig-width: 9
@@ -129,7 +136,9 @@ ggplot(count_data, aes(x = Status, y = People, fill = Province, group = Province
   )
 ```
 
-## Figure 2. Food-security percentages across BC, QC, and ON in 2024
+**Figure 1:** Counts across BC, QC, and ON in 2024. Food-secure estimates are the largest group in each province, and Ontario has the largest absolute counts.
+
+## Figure 2 + interpretation {.figure-slide-title}
 ```{r}
 #| echo: false
 #| fig-width: 9
@@ -164,13 +173,12 @@ ggplot(percentage_data, aes(x = Status, y = Percentage, fill = Province, group =
   )
 ```
 
+**Figure 2:** Food-security percentages across BC, QC, and ON in 2024. Published percentages show Ontario has the highest moderate (13.1%) and severe (7.1%) food insecurity, while Quebec has the highest marginal (5.9%) and food-secure (82.0%) shares.
 
-## Interpretation and limitation
-**Figure 1:** Food-secure estimates are the largest group in each province, and Ontario has the largest absolute counts. 
-**Limitation:** Counts reflect population size and are not prevalence comparisons; this 2024 snapshot cannot explain causes or trends.
+## Limitations
+**Figure 1 limitation:** Counts reflect population size and are not percentage comparisons; this 2024 snapshot cannot explain causes or trends.
 
-**Figure 2:** Published percentages show Ontario has the highest moderate (13.1%) and severe (7.1%) food insecurity, while Quebec has the highest marginal (5.9%) and food-secure (82.0%) shares. 
-**Limitation:** These are descriptive point estimates without uncertainty intervals, so differences do not establish statistical significance or causes.
+**Figure 2 limitation:** These are descriptive point estimates without uncertainty intervals, so differences do not establish statistical significance or causes.
 
 ## Practical implication or next step
 
