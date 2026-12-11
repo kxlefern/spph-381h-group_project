@@ -7,7 +7,7 @@ bibliography: references.bib
 ## Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024
 AUTHOR
 
-GROUPONE Lab
+GroupOne Lab
 
 # Audience and question
 
