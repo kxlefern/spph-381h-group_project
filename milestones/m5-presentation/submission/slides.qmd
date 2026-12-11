@@ -81,7 +81,7 @@ percentage_data <- slide_data |>
 
 **Team:** GROUPONE Lab
 
-**audience:** Federal public health staff examining differences in household food security across British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024.
+**Audience:** Federal public health staff examining differences in household food security across British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024.
 
 **KT purpose:** Brief the minister of health on recent trends, through examining food security nation-wide, with a focus on geographic differences.
 
@@ -180,7 +180,6 @@ ggplot(percentage_data, aes(x = Status, y = Percentage, fill = Province, group =
  * Figure 2 represents descriptive point estimates without uncertainty intervals, so differences do not establish statistical significance or causation
 
 ## Limitations
-* This analysis includes weighted counts cannot represent province-level prevalence.
 * These findings are limited to 2024 and BC, Quebec, and Ontario.
 * The results are descriptive, not causal or evidence of trends over time.
 * Absolute differences may reflect population size rather than relative risk.

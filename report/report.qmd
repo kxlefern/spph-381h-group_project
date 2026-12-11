@@ -271,7 +271,6 @@ For a public-health briefing, comparing the published food-insecurity percentage
 
 # Limitations and stewardship
 
-- This analysis includes weighted counts cannot represent province-level prevalence.
 - These findings are limited to 2024 and BC, Quebec, and Ontario.
 - The results are descriptive, not causal or evidence of trends over time.
 - Absolute differences may reflect population size rather than relative risk.

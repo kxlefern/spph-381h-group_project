@@ -11,7 +11,7 @@ Files:
 - dashboard/ — KT product static preview (preview.html) and screenshot
 - data/      — documented access script; no raw restricted data committed
 - milestones/ — milestone submissions, including the final portfolio checklist
-- access and stewardship/ - `repository-access-note.md`
+- access and stewardship - `repository-access-note.md`
 - `final-risk-list.md`
 - `ai-use-note.md`
 

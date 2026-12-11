@@ -1,6 +1,6 @@
 # Dashboard / KT product
 
-## Audience Question
+## Audience + Question
 
 Audience: Federal public health staff examining household food insecurity in British Columbia, Quebec, and Ontario.
 
@@ -39,7 +39,7 @@ all_cohorts <- bind_rows(BC_cohort, QC_cohort, ON_cohort)
 
 
 
-## Control
+## Choose one province
 
 In a Shiny app, this would become a dropdown. In this static starter, change the value of `selected_cohort` and render again.
 
@@ -110,10 +110,15 @@ ggplot(
 
 ## Interpretation
 
-For the selected province, the table and figure describe estimated 2024 household food security counts. Food-secure people make up the largest group, while the marginal, moderate, and severe categories show the remaining food-insecure estimates. Absolute counts should not be used to compare prevalence across provinces because province populations differ. These are descriptive prepared-dataset estimates, not causal results or a population trend.
+For the selected province, the table and figure describe estimated 2024 household food security counts. Food-secure people make up the largest group, while the marginal, moderate, and severe categories show the remaining food-insecure estimates. Absolute counts should not be used to compare trends in between provinces because province populations differ. These are descriptive prepared-dataset estimates, not causal results.
 
-## Limitation
+## Limitations
 
 - The estimates are descriptive and do not apply survey weights or adjust for province population size.
 - Missing or excluded records may affect the results.
-- Cross-sectional differences do not establish causality or show a trend over time.
+- Cross-sectional differences do not establish causality or show a trend over time
+- Absolute counts cannot be used for inter-provincial comparisons
+
+## Privacy Caution
+
+Only aggregate summaries are displayed; row-level records must not be uploaded to AI tools or shown in a public preview.
