@@ -83,13 +83,13 @@ percentage_data <- slide_data |>
 
 **audience:** Federal public health staff examining differences in household food security across British Columbia (BC), Quebec (QC), and Ontario (ON) in 2024.
 
-**KT purpose:** 
+**KT purpose:** Brief the minister of health on recent trends, through examining food security nation-wide, with a focus on geographic differences.
 
 ## Question and why it matters
 
 **Question:** How does household food security status vary across British Columbia, Quebec, and Ontario in 2024?
 
-**Why it matters:** Comparing published percentages and counts can help public-health teams understand provincial patterns and identify where further investigation may be useful; raw counts alone should not be mistaken for differences in prevalence or risk, but can inform the scale and cost of a public health intervention.
+**Why it matters:** A preliminary investigation between provinces can help federal public health staff decide whether further research would be appropriate.
 
 ## Data, sample, and stewardship {.smaller}
 
