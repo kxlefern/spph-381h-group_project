@@ -1,5 +1,6 @@
 # Final Risk List
 
-Misinterpretation Risk: the graph could be interpreted as age having a causal link with food insecurity. The segments of each bar could be interpreted as shares of food-insecure people, when it is actually percentages of everyone in that age group, including those who are food secure. The chart may also be misinterpreted as representing the number of people who personally go hungry in each age group, when it actually reflects the food-insecurity status of the person’s household. The caption will say that the summary is from weighted national estimates from Statistics Canada’s Canadian Income Survey and that small year-to-year differences may reflect sampling error
+No known render blockers after the final test. Repository structure and interpretation risk remains:
 
-Privacy and stewardship considerations: The dataset is publicly available through the Government of Canada's Open Data Portal and is published and maintained by Statistics Canada. The data originate from the Canadian Income Survey and are subject to confidentiality protections under the Statistics Act. Published results are aggregated, with disclosure control measures used to protect respondents' identities. As the project uses publicly available summary statistics rather than individual-level records, privacy risks are minimal. Data will be used in accordance with the Open Government Licence – Canada, with appropriate attribution to Statistics Canada.
+- Merge conflicts not resolved could impact file paths or code, affecting the project from rendering
+- Should the open data change, the dashboard, slides, and report would have to be rerendered together
