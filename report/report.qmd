@@ -1,7 +1,7 @@
 ---
 title: "Food insecurity by selected demographic characteristics"
 format: html
-bibliography: references.bib
+bibliography: /workspaces/spph-381h-group_project/references.bib
 ---
 
 ## Household Food Insecurity Across British Columbia, Quebec, and Ontario in 2024
@@ -15,7 +15,7 @@ This draft is for federal public health staff examining trends in household food
 
 # Data source
 
-We used the prepared "Food insecurity by selected demographic characteristics" dataset derived from Open Government Portal Canada open data [@open-portal]. We restricted the data to British Columbia, Quebec, and Ontario for 2024. 
+We used the prepared "Food insecurity by selected demographic characteristics" dataset derived from Open Government Portal Canada [@open-portal]. We restricted the data to British Columbia, Quebec, and Ontario for 2024. 
 
 
 ```{r}
