@@ -1,7 +1,9 @@
 # Data
 
-Put your project's data-access materials here.
+# Data
 
-- Prefer a small documented script or a link to the source over committing large or restricted files.
-- Do **not** commit raw restricted, private, identifiable, or culturally sensitive data.
-- The class NHANES Health Equity dataset is available in the course book examples (`examples/nhanes-equity/`); document exactly which data your project uses and how to obtain it.
+- Source: Statistics Canada, Table 13-10-0835-01, "Food insecurity by selected demographic characteristics", via the Open Government Portal: https://open.canada.ca/data/en/dataset/9bcb8daa-a528-47d1-a54e-b2b16d78119f
+- File: `13100835.csv` is the full-table CSV download; the analysis filters to BC, Quebec, and Ontario for 2024.
+- Access: download the full-table CSV from the link above and save it as `data/13100835.csv`.
+- Restrictions: aggregated, weighted, disclosure-controlled open data (Statistics Canada Open Licence). No row-level, identifiable, or restricted data is committed.
+- Stewardship: credit Statistics Canada; avoid stigmatizing language about food-insecure households.
